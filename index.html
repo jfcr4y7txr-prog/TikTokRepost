@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ClipStudio – TikTok Video Tool</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar glass"><span class="logo">ClipStudio</span><span class="badge" id="modeBadge">Demo-Modus</span></header>
+
+<main>
+  <section class="hero" id="hero">
+    <h1>Link einfügen.<br>Fertig.</h1>
+    <p class="sub">Lade ein TikTok-Video, bearbeite es und speichere oder poste es.</p>
+    <div class="field">
+      <input id="urlInput" type="url" inputmode="url" placeholder="https://www.tiktok.com/@user/video/…" autocomplete="off">
+      <button id="pasteBtn" class="btn ghost" type="button">Einfügen</button>
+      <button id="loadBtn" class="btn" type="button">Laden</button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+    <p class="hint">Nur für eigene Inhalte oder mit Erlaubnis des Urhebers verwenden.</p>
+  </section>
+
+  <section id="result" class="result hidden">
+    <div class="card video-card">
+      <video id="video" controls playsinline preload="metadata" crossorigin="anonymous"></video>
+      <div class="meta">
+        <h2 id="vTitle"></h2>
+        <p class="muted" id="vAuthor"></p>
+        <h3>Original-Hashtags</h3>
+        <div id="origTags" class="chips"></div>
+        <h3>Original-Sound</h3>
+        <div class="sound"><div class="disc">♪</div><div><strong id="sTitle"></strong><div class="muted" id="sArtist"></div></div></div>
+      </div>
+    </div>
+
+    <nav class="tabs glass" id="tabs">
+      <button class="tab active" data-tab="trends">Trends</button>
+      <button class="tab" data-tab="edit">Bearbeiten</button>
+      <button class="tab" data-tab="export">Speichern &amp; Posten</button>
+    </nav>
+
+    <div class="panel card" id="panel-trends">
+      <h3>Nische wählen</h3>
+      <div class="chips" id="niches"></div>
+      <h3>Aktuelle Hashtags</h3>
+      <div class="chips" id="trendTags"></div>
+      <h3>Passende Sounds</h3>
+      <ul class="list" id="trendSounds"></ul>
+    </div>
+
+    <div class="panel card hidden" id="panel-edit">
+      <h3>Schneiden</h3>
+      <div class="row">
+        <label>Start (s)<input type="number" id="tStart" min="0" step="0.1" value="0"></label>
+        <label>Ende (s)<input type="number" id="tEnd" min="0" step="0.1" value="0"></label>
+      </div>
+      <div class="row"><button class="btn ghost" id="previewBtn" type="button">Ausschnitt testen</button><span class="muted" id="trimInfo"></span></div>
+      <h3>Caption &amp; Hashtags</h3>
+      <textarea id="caption" rows="3" placeholder="Deine Caption…"></textarea>
+      <div class="row"><input id="ownTag" placeholder="#eigenerHashtag"><button class="btn ghost" id="addTag" type="button">Hinzufügen</button></div>
+      <div class="chips" id="selTags"></div>
+      <p class="muted">Tipp: Tippe auf Original- oder Trend-Hashtags, um sie zu übernehmen.</p>
+      <textarea id="finalText" rows="3" readonly></textarea>
+      <button class="btn" id="copyBtn" type="button">Text kopieren</button>
+    </div>
+
+    <div class="panel card hidden" id="panel-export">
+      <h3>Speichern</h3>
+      <button class="btn" id="saveBtn" type="button">In Galerie speichern</button>
+      <h3>Posten</h3>
+      <button class="btn dark" id="postBtn" type="button">Auf TikTok posten</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="postDialog" class="sheet">
+  <form method="dialog">
+    <h3>Auf TikTok posten</h3>
+    <label>Caption<textarea id="postCaption" rows="4"></textarea></label>
+    <label>Sichtbarkeit
+      <select id="privacy"><option value="SELF_ONLY">Nur ich</option><option value="FOLLOWER_OF_CREATOR">Follower</option><option value="PUBLIC_TO_EVERYONE">Öffentlich</option></select>
+    </label>
+    <p class="muted" id="postMsg"></p>
+    <div class="row"><button class="btn ghost" value="cancel">Abbrechen</button><button class="btn dark" id="confirmPost" type="button">Posten</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
